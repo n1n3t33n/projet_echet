@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>models\partie.py - flake8 annotated source</title>
+      <meta http-equiv="Content-Type" value="text/html; charset=UTF-8">
+      <link rel="stylesheet" href="styles.css">
+   </head>
+   <body>
+      <div id="masthead" class="sev-2"></div>
+      <div id="page">
+         <h1>
+            <a href="models.partie.report.html">
+               <img src="back.svg" alt="&#x2B05;">
+               models\partie.py source
+            </a>
+         </h1>
+
+         <div id="doc">
+            <div id="l1"
+               class="code sev- "><tt><i>1</i> <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span></tt>
+            </div>
+            <div id="l2"
+               class="code sev- "><tt><i>2</i> &nbsp;</tt>
+            </div>
+            <div id="l3"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E302
+                     </span>
+                     Expected 2 blank lines, found 1</li>
+               
+               </ul><tt><i>3</i> <span class="k">class</span><span class="w"> </span><span class="nc">Partie</span><span class="p">:</span></tt>
+            </div>
+            <div id="l4"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E265
+                     </span>
+                     Block comment should start with '# '</li>
+               
+               </ul><tt><i>4</i>     <span class="c1">#Modèle représentant une partie entre deux joueurs.</span></tt>
+            </div>
+            <div id="l5"
+               class="code sev- "><tt><i>5</i>     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">j1</span><span class="p">,</span> <span class="n">j2</span><span class="p">):</span></tt>
+            </div>
+            <div id="l6"
+               class="code sev- "><tt><i>6</i>         <span class="bp">self</span><span class="o">.</span><span class="n">j1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">j2</span> <span class="o">=</span> <span class="n">j1</span><span class="p">,</span> <span class="n">j2</span></tt>
+            </div>
+            <div id="l7"
+               class="code sev- "><tt><i>7</i>         <span class="bp">self</span><span class="o">.</span><span class="n">date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">T%H:%M:%S&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l8"
+               class="code sev- "><tt><i>8</i> &nbsp;</tt>
+            </div>
+            <div id="l9"
+               class="code sev- "><tt><i>9</i>     <span class="k">def</span><span class="w"> </span><span class="nf">jouer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l10"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E265
+                     </span>
+                     Block comment should start with '# '</li>
+               
+               </ul><tt><i>10</i>         <span class="c1">#Donne 1 pt au gagnant (simulation)</span></tt>
+            </div>
+            <div id="l11"
+               class="code sev- "><tt><i>11</i>         <span class="bp">self</span><span class="o">.</span><span class="n">j1</span><span class="o">.</span><span class="n">points</span> <span class="o">+=</span> <span class="mi">1</span></tt>
+            </div>
+            <div id="l12"
+               class="code sev- "><tt><i>12</i> &nbsp;</tt>
+            </div>
+            <div id="l13"
+               class="code sev- "><tt><i>13</i>     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l14"
+               class="code sev- "><tt><i>14</i>         <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;j1&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">j1</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span> <span class="s2">&quot;j2&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">j2</span><span class="o">.</span><span class="n">nom</span><span class="p">,</span> <span class="s2">&quot;date&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">date</span><span class="p">}</span></tt>
+            </div>
+            
+         </div>
+      </div>
+   </body>
+</html>

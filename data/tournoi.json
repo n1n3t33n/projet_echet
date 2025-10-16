@@ -1,0 +1,73 @@
+{
+  "nom": "TestTournoi2",
+  "lieu": "Salle B",
+  "dates": "2025-10-15",
+  "nombre_tours": 4,
+  "controle_temps": "rapide",
+  "description": "Desc",
+  "joueurs": [
+    {
+      "id": "0ae154ff-0560-4e28-807f-668c891333d0",
+      "prenom": "Alice",
+      "nom": "Dupont",
+      "date_naissance": "1990-01-01",
+      "sexe": "F",
+      "classement": 1500,
+      "points": 1.0,
+      "rencontres": [
+        "3b39dbe2-a82d-4e50-a5f3-81eb21d7adf2"
+      ]
+    },
+    {
+      "id": "3b39dbe2-a82d-4e50-a5f3-81eb21d7adf2",
+      "prenom": "Bob",
+      "nom": "Martin",
+      "date_naissance": "1992-02-02",
+      "sexe": "M",
+      "classement": 1400,
+      "points": 0.0,
+      "rencontres": [
+        "0ae154ff-0560-4e28-807f-668c891333d0"
+      ]
+    }
+  ],
+  "rondes": [
+    {
+      "nom": "Round 1",
+      "debut": "2025-10-15T23:58:37",
+      "fin": "2025-10-15T23:58:37",
+      "matchs": [
+        {
+          "j1": {
+            "id": "0ae154ff-0560-4e28-807f-668c891333d0",
+            "prenom": "Alice",
+            "nom": "Dupont",
+            "date_naissance": "1990-01-01",
+            "sexe": "F",
+            "classement": 1500,
+            "points": 1.0,
+            "rencontres": [
+              "3b39dbe2-a82d-4e50-a5f3-81eb21d7adf2"
+            ]
+          },
+          "j2": {
+            "id": "3b39dbe2-a82d-4e50-a5f3-81eb21d7adf2",
+            "prenom": "Bob",
+            "nom": "Martin",
+            "date_naissance": "1992-02-02",
+            "sexe": "M",
+            "classement": 1400,
+            "points": 0.0,
+            "rencontres": [
+              "0ae154ff-0560-4e28-807f-668c891333d0"
+            ]
+          },
+          "score1": 1.0,
+          "score2": 0.0,
+          "date": "2025-10-15T23:58:37"
+        }
+      ]
+    }
+  ],
+  "date_creation": "2025-10-15T23:58:37"
+}

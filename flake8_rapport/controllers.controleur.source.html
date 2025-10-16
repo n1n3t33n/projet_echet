@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>controllers\controleur.py - flake8 annotated source</title>
+      <meta http-equiv="Content-Type" value="text/html; charset=UTF-8">
+      <link rel="stylesheet" href="styles.css">
+   </head>
+   <body>
+      <div id="masthead" class="sev-1"></div>
+      <div id="page">
+         <h1>
+            <a href="controllers.controleur.report.html">
+               <img src="back.svg" alt="&#x2B05;">
+               controllers\controleur.py source
+            </a>
+         </h1>
+
+         <div id="doc">
+            <div id="l1"
+               class="code sev- "><tt><i>1</i> <span class="sd">&quot;&quot;&quot;Contrôleur principal de l&#39;application tournoi MVC.&quot;&quot;&quot;</span></tt>
+            </div>
+            <div id="l2"
+               class="code sev- "><tt><i>2</i> &nbsp;</tt>
+            </div>
+            <div id="l3"
+               class="code sev- "><tt><i>3</i> <span class="kn">import</span><span class="w"> </span><span class="nn">json</span></tt>
+            </div>
+            <div id="l4"
+               class="code sev- "><tt><i>4</i> <span class="kn">import</span><span class="w"> </span><span class="nn">os</span></tt>
+            </div>
+            <div id="l5"
+               class="code sev-1  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-1">
+                        F401
+                     </span>
+                     'random' imported but unused</li>
+               
+               </ul><tt><i>5</i> <span class="kn">import</span><span class="w"> </span><span class="nn">random</span></tt>
+            </div>
+            <div id="l6"
+               class="code sev- "><tt><i>6</i> <span class="k">try</span><span class="p">:</span></tt>
+            </div>
+            <div id="l7"
+               class="code sev- "><tt><i>7</i>     <span class="kn">from</span><span class="w"> </span><span class="nn">tinydb</span><span class="w"> </span><span class="kn">import</span> <span class="n">TinyDB</span></tt>
+            </div>
+            <div id="l8"
+               class="code sev- "><tt><i>8</i>     <span class="n">HAS_TINYDB</span> <span class="o">=</span> <span class="kc">True</span></tt>
+            </div>
+            <div id="l9"
+               class="code sev- "><tt><i>9</i> <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></tt>
+            </div>
+            <div id="l10"
+               class="code sev- "><tt><i>10</i>     <span class="n">TinyDB</span> <span class="o">=</span> <span class="kc">None</span></tt>
+            </div>
+            <div id="l11"
+               class="code sev- "><tt><i>11</i>     <span class="n">HAS_TINYDB</span> <span class="o">=</span> <span class="kc">False</span></tt>
+            </div>
+            <div id="l12"
+               class="code sev- "><tt><i>12</i> <span class="kn">from</span><span class="w"> </span><span class="nn">models.match</span><span class="w"> </span><span class="kn">import</span> <span class="n">Match</span></tt>
+            </div>
+            <div id="l13"
+               class="code sev- "><tt><i>13</i> <span class="kn">from</span><span class="w"> </span><span class="nn">models.ronde</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ronde</span></tt>
+            </div>
+            <div id="l14"
+               class="code sev- "><tt><i>14</i> <span class="kn">from</span><span class="w"> </span><span class="nn">models.tournoi</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tournoi</span></tt>
+            </div>
+            <div id="l15"
+               class="code sev- "><tt><i>15</i> <span class="kn">from</span><span class="w"> </span><span class="nn">models.joueur</span><span class="w"> </span><span class="kn">import</span> <span class="n">Joueur</span></tt>
+            </div>
+            <div id="l16"
+               class="code sev- "><tt><i>16</i> <span class="kn">from</span><span class="w"> </span><span class="nn">views.vue_console</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vue</span></tt>
+            </div>
+            <div id="l17"
+               class="code sev- "><tt><i>17</i> &nbsp;</tt>
+            </div>
+            <div id="l18"
+               class="code sev- "><tt><i>18</i> &nbsp;</tt>
+            </div>
+            <div id="l19"
+               class="code sev- "><tt><i>19</i> <span class="k">class</span><span class="w"> </span><span class="nc">Controleur</span><span class="p">:</span></tt>
+            </div>
+            <div id="l20"
+               class="code sev- "><tt><i>20</i>     <span class="n">DATA_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;tournoi.json&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l21"
+               class="code sev- "><tt><i>21</i> &nbsp;</tt>
+            </div>
+            <div id="l22"
+               class="code sev- "><tt><i>22</i>     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tournoi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span></tt>
+            </div>
+            <div id="l23"
+               class="code sev- "><tt><i>23</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span> <span class="o">=</span> <span class="n">Vue</span><span class="p">()</span></tt>
+            </div>
+            <div id="l24"
+               class="code sev- "><tt><i>24</i>         <span class="c1"># base de données mémoire des joueurs (référencée par index)</span></tt>
+            </div>
+            <div id="l25"
+               class="code sev- "><tt><i>25</i>         <span class="bp">self</span><span class="o">.</span><span class="n">players</span> <span class="o">=</span> <span class="p">[]</span></tt>
+            </div>
+            <div id="l26"
+               class="code sev- "><tt><i>26</i>         <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span> <span class="o">=</span> <span class="n">tournoi</span> <span class="ow">or</span> <span class="n">Tournoi</span><span class="p">(</span><span class="s2">&quot;Tournoi local&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l27"
+               class="code sev- "><tt><i>27</i> &nbsp;</tt>
+            </div>
+            <div id="l28"
+               class="code sev- "><tt><i>28</i>     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l29"
+               class="code sev- "><tt><i>29</i> <span class="w">        </span><span class="sd">&quot;&quot;&quot;Boucle principale interactive.&quot;&quot;&quot;</span></tt>
+            </div>
+            <div id="l30"
+               class="code sev- "><tt><i>30</i>         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span></tt>
+            </div>
+            <div id="l31"
+               class="code sev- "><tt><i>31</i>             <span class="n">choix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">menu_principal</span><span class="p">()</span></tt>
+            </div>
+            <div id="l32"
+               class="code sev- "><tt><i>32</i>             <span class="k">if</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l33"
+               class="code sev- "><tt><i>33</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">creer_tournoi</span><span class="p">()</span></tt>
+            </div>
+            <div id="l34"
+               class="code sev- "><tt><i>34</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;2&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l35"
+               class="code sev- "><tt><i>35</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">ajouter_joueur_interactif</span><span class="p">()</span></tt>
+            </div>
+            <div id="l36"
+               class="code sev- "><tt><i>36</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;2.5&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l37"
+               class="code sev- "><tt><i>37</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">editer_classement</span><span class="p">()</span></tt>
+            </div>
+            <div id="l38"
+               class="code sev- "><tt><i>38</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;3&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l39"
+               class="code sev- "><tt><i>39</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">generer_paires_round</span><span class="p">()</span></tt>
+            </div>
+            <div id="l40"
+               class="code sev- "><tt><i>40</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l41"
+               class="code sev- "><tt><i>41</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">saisir_resultats</span><span class="p">()</span></tt>
+            </div>
+            <div id="l42"
+               class="code sev- "><tt><i>42</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;5&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l43"
+               class="code sev- "><tt><i>43</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">rapports</span><span class="p">()</span></tt>
+            </div>
+            <div id="l44"
+               class="code sev- "><tt><i>44</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;6&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l45"
+               class="code sev- "><tt><i>45</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">sauvegarde</span><span class="p">()</span></tt>
+            </div>
+            <div id="l46"
+               class="code sev- "><tt><i>46</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;7&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l47"
+               class="code sev- "><tt><i>47</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">charger</span><span class="p">()</span></tt>
+            </div>
+            <div id="l48"
+               class="code sev- "><tt><i>48</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;8&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l49"
+               class="code sev- "><tt><i>49</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">generer_rapport_flake8</span><span class="p">()</span></tt>
+            </div>
+            <div id="l50"
+               class="code sev- "><tt><i>50</i>             <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l51"
+               class="code sev- "><tt><i>51</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Au revoir !&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l52"
+               class="code sev- "><tt><i>52</i>                 <span class="k">break</span></tt>
+            </div>
+            <div id="l53"
+               class="code sev- "><tt><i>53</i>             <span class="k">else</span><span class="p">:</span></tt>
+            </div>
+            <div id="l54"
+               class="code sev- "><tt><i>54</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Option invalide&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l55"
+               class="code sev- "><tt><i>55</i> &nbsp;</tt>
+            </div>
+            <div id="l56"
+               class="code sev- "><tt><i>56</i>     <span class="c1"># Actions</span></tt>
+            </div>
+            <div id="l57"
+               class="code sev- "><tt><i>57</i>     <span class="k">def</span><span class="w"> </span><span class="nf">creer_tournoi</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l58"
+               class="code sev- "><tt><i>58</i>         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">saisir_infos_tournoi</span><span class="p">()</span></tt>
+            </div>
+            <div id="l59"
+               class="code sev- "><tt><i>59</i>         <span class="c1"># nouveau tournoi démarre sans joueurs (on utilisera des indices vers self.players)</span></tt>
+            </div>
+            <div id="l60"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E501
+                     </span>
+                     Line too long (180 > 119 characters)</li>
+               
+               </ul><tt><i>60</i>         <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span> <span class="o">=</span> <span class="n">Tournoi</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;nom&quot;</span><span class="p">],</span> <span class="p">[],</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lieu&quot;</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dates&quot;</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;nombre_tours&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;controle_temps&quot;</span><span class="p">,</span> <span class="s2">&quot;bullet&quot;</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;description&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span></tt>
+            </div>
+            <div id="l61"
+               class="code sev- "><tt><i>61</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tournoi &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">nom</span><span class="si">}</span><span class="s2">&#39; créé.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l62"
+               class="code sev- "><tt><i>62</i> &nbsp;</tt>
+            </div>
+            <div id="l63"
+               class="code sev- "><tt><i>63</i>     <span class="k">def</span><span class="w"> </span><span class="nf">ajouter_joueur_interactif</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l64"
+               class="code sev- "><tt><i>64</i>         <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">saisir_joueur</span><span class="p">()</span></tt>
+            </div>
+            <div id="l65"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E501
+                     </span>
+                     Line too long (120 > 119 characters)</li>
+               
+               </ul><tt><i>65</i>         <span class="n">j</span> <span class="o">=</span> <span class="n">Joueur</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;prenom&quot;</span><span class="p">],</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;nom&quot;</span><span class="p">],</span> <span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;date_naissance&quot;</span><span class="p">),</span> <span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sexe&quot;</span><span class="p">),</span> <span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;classement&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span></tt>
+            </div>
+            <div id="l66"
+               class="code sev- "><tt><i>66</i>         <span class="c1"># ajouter dans la base globale et référencer par index dans le tournoi courant</span></tt>
+            </div>
+            <div id="l67"
+               class="code sev- "><tt><i>67</i>         <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span></tt>
+            </div>
+            <div id="l68"
+               class="code sev- "><tt><i>68</i>         <span class="n">idx</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span></tt>
+            </div>
+            <div id="l69"
+               class="code sev- "><tt><i>69</i>         <span class="c1"># si le tournoi n&#39;a pas encore de liste d&#39;indices, l&#39;initialiser</span></tt>
+            </div>
+            <div id="l70"
+               class="code sev- "><tt><i>70</i>         <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="p">,</span> <span class="s2">&quot;joueurs&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></tt>
+            </div>
+            <div id="l71"
+               class="code sev- "><tt><i>71</i>             <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span> <span class="o">=</span> <span class="p">[]</span></tt>
+            </div>
+            <div id="l72"
+               class="code sev- "><tt><i>72</i>         <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></tt>
+            </div>
+            <div id="l73"
+               class="code sev- "><tt><i>73</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Joueur </span><span class="si">{</span><span class="n">j</span><span class="o">.</span><span class="n">nom_complet</span><span class="si">}</span><span class="s2"> ajouté (index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">).&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l74"
+               class="code sev- "><tt><i>74</i> &nbsp;</tt>
+            </div>
+            <div id="l75"
+               class="code sev- "><tt><i>75</i>     <span class="k">def</span><span class="w"> </span><span class="nf">editer_classement</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l76"
+               class="code sev- "><tt><i>76</i>         <span class="c1"># modifier le classement d&#39;un joueur</span></tt>
+            </div>
+            <div id="l77"
+               class="code sev- "><tt><i>77</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Liste des joueurs:&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l78"
+               class="code sev- "><tt><i>78</i>         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">):</span></tt>
+            </div>
+            <div id="l79"
+               class="code sev- "><tt><i>79</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">nom_complet</span><span class="si">}</span><span class="s2"> | Rtg: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">classement</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l80"
+               class="code sev- "><tt><i>80</i>         <span class="n">idx</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Numéro du joueur à modifier (ou Enter pour annuler): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></tt>
+            </div>
+            <div id="l81"
+               class="code sev- "><tt><i>81</i>         <span class="k">if</span> <span class="ow">not</span> <span class="n">idx</span><span class="p">:</span></tt>
+            </div>
+            <div id="l82"
+               class="code sev- "><tt><i>82</i>             <span class="k">return</span></tt>
+            </div>
+            <div id="l83"
+               class="code sev- "><tt><i>83</i>         <span class="k">try</span><span class="p">:</span></tt>
+            </div>
+            <div id="l84"
+               class="code sev- "><tt><i>84</i>             <span class="n">idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span></tt>
+            </div>
+            <div id="l85"
+               class="code sev- "><tt><i>85</i>             <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span></tt>
+            </div>
+            <div id="l86"
+               class="code sev- "><tt><i>86</i>         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></tt>
+            </div>
+            <div id="l87"
+               class="code sev- "><tt><i>87</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Sélection invalide&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l88"
+               class="code sev- "><tt><i>88</i>             <span class="k">return</span></tt>
+            </div>
+            <div id="l89"
+               class="code sev- "><tt><i>89</i>         <span class="n">new</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Nouveau classement pour </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">nom_complet</span><span class="si">}</span><span class="s2"> (actuel </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">classement</span><span class="si">}</span><span class="s2">): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></tt>
+            </div>
+            <div id="l90"
+               class="code sev- "><tt><i>90</i>         <span class="k">try</span><span class="p">:</span></tt>
+            </div>
+            <div id="l91"
+               class="code sev- "><tt><i>91</i>             <span class="n">p</span><span class="o">.</span><span class="n">classement</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">new</span><span class="p">)</span></tt>
+            </div>
+            <div id="l92"
+               class="code sev- "><tt><i>92</i>             <span class="c1"># resort</span></tt>
+            </div>
+            <div id="l93"
+               class="code sev- "><tt><i>93</i>             <span class="c1"># ne pas réordonner self.players; les tournois utilisent des indices. On affiche mis à jour.</span></tt>
+            </div>
+            <div id="l94"
+               class="code sev- "><tt><i>94</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Classement mis à jour.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l95"
+               class="code sev- "><tt><i>95</i>         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span></tt>
+            </div>
+            <div id="l96"
+               class="code sev- "><tt><i>96</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Valeur invalide&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l97"
+               class="code sev- "><tt><i>97</i> &nbsp;</tt>
+            </div>
+            <div id="l98"
+               class="code sev- "><tt><i>98</i>     <span class="k">def</span><span class="w"> </span><span class="nf">generer_paires_round</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l99"
+               class="code sev- "><tt><i>99</i>         <span class="n">num</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span></tt>
+            </div>
+            <div id="l100"
+               class="code sev- "><tt><i>100</i>         <span class="c1"># ne pas dépasser le nombre de tours configuré</span></tt>
+            </div>
+            <div id="l101"
+               class="code sev- "><tt><i>101</i>         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="p">,</span> <span class="s2">&quot;nombre_tours&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span></tt>
+            </div>
+            <div id="l102"
+               class="code sev- "><tt><i>102</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Nombre maximum de rondes atteint pour ce tournoi.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l103"
+               class="code sev- "><tt><i>103</i>             <span class="k">return</span></tt>
+            </div>
+            <div id="l104"
+               class="code sev- "><tt><i>104</i>         <span class="c1"># ne pas générer une nouvelle ronde si la précédente n&#39;est pas close</span></tt>
+            </div>
+            <div id="l105"
+               class="code sev- "><tt><i>105</i>         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">fin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></tt>
+            </div>
+            <div id="l106"
+               class="code sev- "><tt><i>106</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Veuillez d&#39;abord clore la ronde en cours avant d&#39;en générer une nouvelle.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l107"
+               class="code sev- "><tt><i>107</i>             <span class="k">return</span></tt>
+            </div>
+            <div id="l108"
+               class="code sev- "><tt><i>108</i>         <span class="n">num</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span></tt>
+            </div>
+            <div id="l109"
+               class="code sev- "><tt><i>109</i>         <span class="n">ronde</span> <span class="o">=</span> <span class="n">Ronde</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Round </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l110"
+               class="code sev- "><tt><i>110</i>         <span class="c1"># récupérer instances de joueurs à partir des indices stockés dans le tournoi</span></tt>
+            </div>
+            <div id="l111"
+               class="code sev- "><tt><i>111</i>         <span class="n">joueurs</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="p">,</span> <span class="s2">&quot;joueurs&quot;</span><span class="p">,</span> <span class="p">[])]</span></tt>
+            </div>
+            <div id="l112"
+               class="code sev- "><tt><i>112</i>         <span class="k">if</span> <span class="n">num</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></tt>
+            </div>
+            <div id="l113"
+               class="code sev- "><tt><i>113</i>             <span class="c1"># diviser en deux moitiés selon la méthode suisse (moitié haute + moitié basse)</span></tt>
+            </div>
+            <div id="l114"
+               class="code sev- "><tt><i>114</i>             <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">joueurs</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span></tt>
+            </div>
+            <div id="l115"
+               class="code sev- "><tt><i>115</i>             <span class="n">haut</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[:</span><span class="n">mid</span><span class="p">]</span></tt>
+            </div>
+            <div id="l116"
+               class="code sev- "><tt><i>116</i>             <span class="n">bas</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">mid</span><span class="p">:]</span></tt>
+            </div>
+            <div id="l117"
+               class="code sev- "><tt><i>117</i>             <span class="c1"># appairer le i-ème de la moitié haute avec le i-ème de la moitié basse</span></tt>
+            </div>
+            <div id="l118"
+               class="code sev- "><tt><i>118</i>             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bas</span><span class="p">)):</span></tt>
+            </div>
+            <div id="l119"
+               class="code sev- "><tt><i>119</i>                 <span class="n">j1</span> <span class="o">=</span> <span class="n">haut</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></tt>
+            </div>
+            <div id="l120"
+               class="code sev- "><tt><i>120</i>                 <span class="n">j2</span> <span class="o">=</span> <span class="n">bas</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></tt>
+            </div>
+            <div id="l121"
+               class="code sev- "><tt><i>121</i>                 <span class="n">m</span> <span class="o">=</span> <span class="n">Match</span><span class="p">(</span><span class="n">j1</span><span class="p">,</span> <span class="n">j2</span><span class="p">)</span></tt>
+            </div>
+            <div id="l122"
+               class="code sev- "><tt><i>122</i>                 <span class="n">ronde</span><span class="o">.</span><span class="n">matchs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span></tt>
+            </div>
+            <div id="l123"
+               class="code sev- "><tt><i>123</i>             <span class="c1"># si impair, attribuer un bye : choisir le joueur le plus bas dans la moitié haute</span></tt>
+            </div>
+            <div id="l124"
+               class="code sev- "><tt><i>124</i>             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">joueurs</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></tt>
+            </div>
+            <div id="l125"
+               class="code sev- "><tt><i>125</i>                 <span class="c1"># préférer un joueur n&#39;ayant pas déjà eu un bye</span></tt>
+            </div>
+            <div id="l126"
+               class="code sev- "><tt><i>126</i>                 <span class="k">def</span><span class="w"> </span><span class="nf">had_bye</span><span class="p">(</span><span class="n">p</span><span class="p">):</span></tt>
+            </div>
+            <div id="l127"
+               class="code sev- "><tt><i>127</i>                     <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">:</span></tt>
+            </div>
+            <div id="l128"
+               class="code sev- "><tt><i>128</i>                         <span class="k">for</span> <span class="n">mm</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">matchs</span><span class="p">:</span></tt>
+            </div>
+            <div id="l129"
+               class="code sev- "><tt><i>129</i>                             <span class="c1"># mm peut être Match instance; consider its structure</span></tt>
+            </div>
+            <div id="l130"
+               class="code sev- "><tt><i>130</i>                             <span class="k">if</span> <span class="n">mm</span><span class="o">.</span><span class="n">j2</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">mm</span><span class="o">.</span><span class="n">j1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">mm</span><span class="o">.</span><span class="n">j1</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">:</span></tt>
+            </div>
+            <div id="l131"
+               class="code sev- "><tt><i>131</i>                                 <span class="k">return</span> <span class="kc">True</span></tt>
+            </div>
+            <div id="l132"
+               class="code sev- "><tt><i>132</i>                     <span class="k">return</span> <span class="kc">False</span></tt>
+            </div>
+            <div id="l133"
+               class="code sev- "><tt><i>133</i> &nbsp;</tt>
+            </div>
+            <div id="l134"
+               class="code sev- "><tt><i>134</i>                 <span class="n">bye_candidate</span> <span class="o">=</span> <span class="kc">None</span></tt>
+            </div>
+            <div id="l135"
+               class="code sev- "><tt><i>135</i>                 <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">haut</span><span class="p">):</span></tt>
+            </div>
+            <div id="l136"
+               class="code sev- "><tt><i>136</i>                     <span class="k">if</span> <span class="ow">not</span> <span class="n">had_bye</span><span class="p">(</span><span class="n">p</span><span class="p">):</span></tt>
+            </div>
+            <div id="l137"
+               class="code sev- "><tt><i>137</i>                         <span class="n">bye_candidate</span> <span class="o">=</span> <span class="n">p</span></tt>
+            </div>
+            <div id="l138"
+               class="code sev- "><tt><i>138</i>                         <span class="k">break</span></tt>
+            </div>
+            <div id="l139"
+               class="code sev- "><tt><i>139</i>                 <span class="k">if</span> <span class="n">bye_candidate</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></tt>
+            </div>
+            <div id="l140"
+               class="code sev- "><tt><i>140</i>                     <span class="n">bye_candidate</span> <span class="o">=</span> <span class="n">haut</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></tt>
+            </div>
+            <div id="l141"
+               class="code sev- "><tt><i>141</i>                 <span class="n">m</span> <span class="o">=</span> <span class="n">Match</span><span class="p">(</span><span class="n">bye_candidate</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></tt>
+            </div>
+            <div id="l142"
+               class="code sev- "><tt><i>142</i>                 <span class="n">m</span><span class="o">.</span><span class="n">set_resultats</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></tt>
+            </div>
+            <div id="l143"
+               class="code sev- "><tt><i>143</i>                 <span class="n">ronde</span><span class="o">.</span><span class="n">matchs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span></tt>
+            </div>
+            <div id="l144"
+               class="code sev- "><tt><i>144</i>         <span class="k">else</span><span class="p">:</span></tt>
+            </div>
+            <div id="l145"
+               class="code sev- "><tt><i>145</i>             <span class="c1"># trier par points desc puis classement</span></tt>
+            </div>
+            <div id="l146"
+               class="code sev- "><tt><i>146</i>             <span class="n">joueurs</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">j</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">j</span><span class="o">.</span><span class="n">points</span><span class="p">,</span> <span class="o">-</span><span class="n">j</span><span class="o">.</span><span class="n">classement</span><span class="p">))</span></tt>
+            </div>
+            <div id="l147"
+               class="code sev- "><tt><i>147</i>             <span class="c1"># pairing by index ordering: 1-2,3-4 etc with simple swap avoidance of rematch</span></tt>
+            </div>
+            <div id="l148"
+               class="code sev- "><tt><i>148</i>             <span class="c1"># appairer 1-2, 3-4, ... si deux joueurs se sont déjà rencontrés, essayer swap avec le suivant</span></tt>
+            </div>
+            <div id="l149"
+               class="code sev- "><tt><i>149</i>             <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span></tt>
+            </div>
+            <div id="l150"
+               class="code sev- "><tt><i>150</i>             <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">joueurs</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span></tt>
+            </div>
+            <div id="l151"
+               class="code sev- "><tt><i>151</i>                 <span class="n">p1</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></tt>
+            </div>
+            <div id="l152"
+               class="code sev- "><tt><i>152</i>                 <span class="n">p2</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span></tt>
+            </div>
+            <div id="l153"
+               class="code sev- "><tt><i>153</i>                 <span class="k">if</span> <span class="n">p2</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">p1</span><span class="o">.</span><span class="n">rencontres</span><span class="p">:</span></tt>
+            </div>
+            <div id="l154"
+               class="code sev- "><tt><i>154</i>                     <span class="c1"># essayer trouver un échange possible</span></tt>
+            </div>
+            <div id="l155"
+               class="code sev- "><tt><i>155</i>                     <span class="n">swap_done</span> <span class="o">=</span> <span class="kc">False</span></tt>
+            </div>
+            <div id="l156"
+               class="code sev- "><tt><i>156</i>                     <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">joueurs</span><span class="p">)):</span></tt>
+            </div>
+            <div id="l157"
+               class="code sev- "><tt><i>157</i>                         <span class="n">candidate</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">j</span><span class="p">]</span></tt>
+            </div>
+            <div id="l158"
+               class="code sev- "><tt><i>158</i>                         <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">p1</span><span class="o">.</span><span class="n">rencontres</span> <span class="ow">and</span> <span class="n">candidate</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">p2</span><span class="o">.</span><span class="n">rencontres</span><span class="p">:</span></tt>
+            </div>
+            <div id="l159"
+               class="code sev- "><tt><i>159</i>                             <span class="c1"># swap positions i+1 and j</span></tt>
+            </div>
+            <div id="l160"
+               class="code sev- "><tt><i>160</i>                             <span class="n">joueurs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span></tt>
+            </div>
+            <div id="l161"
+               class="code sev- "><tt><i>161</i>                             <span class="n">p2</span> <span class="o">=</span> <span class="n">joueurs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span></tt>
+            </div>
+            <div id="l162"
+               class="code sev-1  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-1">
+                        F841
+                     </span>
+                     Local variable 'swap_done' is assigned to but never used</li>
+               
+               </ul><tt><i>162</i>                             <span class="n">swap_done</span> <span class="o">=</span> <span class="kc">True</span></tt>
+            </div>
+            <div id="l163"
+               class="code sev- "><tt><i>163</i>                             <span class="k">break</span></tt>
+            </div>
+            <div id="l164"
+               class="code sev- "><tt><i>164</i>                     <span class="c1"># si aucun swap trouvé, on laisse la paire même si rematch</span></tt>
+            </div>
+            <div id="l165"
+               class="code sev- "><tt><i>165</i>                 <span class="n">m</span> <span class="o">=</span> <span class="n">Match</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">)</span></tt>
+            </div>
+            <div id="l166"
+               class="code sev- "><tt><i>166</i>                 <span class="n">ronde</span><span class="o">.</span><span class="n">matchs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span></tt>
+            </div>
+            <div id="l167"
+               class="code sev- "><tt><i>167</i>                 <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span></tt>
+            </div>
+            <div id="l168"
+               class="code sev- "><tt><i>168</i> &nbsp;</tt>
+            </div>
+            <div id="l169"
+               class="code sev- "><tt><i>169</i>         <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ronde</span><span class="p">)</span></tt>
+            </div>
+            <div id="l170"
+               class="code sev- "><tt><i>170</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_ronde</span><span class="p">(</span><span class="n">ronde</span><span class="p">)</span></tt>
+            </div>
+            <div id="l171"
+               class="code sev- "><tt><i>171</i> &nbsp;</tt>
+            </div>
+            <div id="l172"
+               class="code sev- "><tt><i>172</i>     <span class="k">def</span><span class="w"> </span><span class="nf">saisir_resultats</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l173"
+               class="code sev- "><tt><i>173</i>         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">:</span></tt>
+            </div>
+            <div id="l174"
+               class="code sev- "><tt><i>174</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Aucune ronde à saisir.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l175"
+               class="code sev- "><tt><i>175</i>             <span class="k">return</span></tt>
+            </div>
+            <div id="l176"
+               class="code sev- "><tt><i>176</i>         <span class="n">ronde</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></tt>
+            </div>
+            <div id="l177"
+               class="code sev- "><tt><i>177</i>         <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">ronde</span><span class="o">.</span><span class="n">matchs</span><span class="p">:</span></tt>
+            </div>
+            <div id="l178"
+               class="code sev- "><tt><i>178</i>             <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">j2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></tt>
+            </div>
+            <div id="l179"
+               class="code sev- "><tt><i>179</i>                 <span class="k">continue</span></tt>
+            </div>
+            <div id="l180"
+               class="code sev- "><tt><i>180</i>             <span class="n">s1</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">saisir_resultat_match</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">j1</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">j2</span><span class="p">)</span></tt>
+            </div>
+            <div id="l181"
+               class="code sev- "><tt><i>181</i>             <span class="n">m</span><span class="o">.</span><span class="n">set_resultats</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">)</span></tt>
+            </div>
+            <div id="l182"
+               class="code sev- "><tt><i>182</i>         <span class="n">ronde</span><span class="o">.</span><span class="n">clore</span><span class="p">()</span></tt>
+            </div>
+            <div id="l183"
+               class="code sev- "><tt><i>183</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Résultats enregistrés pour la ronde.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l184"
+               class="code sev- "><tt><i>184</i> &nbsp;</tt>
+            </div>
+            <div id="l185"
+               class="code sev- "><tt><i>185</i>     <span class="k">def</span><span class="w"> </span><span class="nf">sauvegarde</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l186"
+               class="code sev- "><tt><i>186</i>         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></tt>
+            </div>
+            <div id="l187"
+               class="code sev- "><tt><i>187</i>         <span class="k">if</span> <span class="n">HAS_TINYDB</span><span class="p">:</span></tt>
+            </div>
+            <div id="l188"
+               class="code sev- "><tt><i>188</i>             <span class="c1"># Utiliser TinyDB avec deux tables : players et tournaments</span></tt>
+            </div>
+            <div id="l189"
+               class="code sev- "><tt><i>189</i>             <span class="n">dbfile</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;db.json&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l190"
+               class="code sev- "><tt><i>190</i>             <span class="n">db</span> <span class="o">=</span> <span class="n">TinyDB</span><span class="p">(</span><span class="n">dbfile</span><span class="p">)</span></tt>
+            </div>
+            <div id="l191"
+               class="code sev- "><tt><i>191</i>             <span class="n">players_table</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">&quot;players&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l192"
+               class="code sev- "><tt><i>192</i>             <span class="n">tournaments_table</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">&quot;tournaments&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l193"
+               class="code sev- "><tt><i>193</i>             <span class="c1"># sérialiser les joueurs en conservant l&#39;ordre</span></tt>
+            </div>
+            <div id="l194"
+               class="code sev- "><tt><i>194</i>             <span class="c1"># sérialiser la base globale de joueurs</span></tt>
+            </div>
+            <div id="l195"
+               class="code sev- "><tt><i>195</i>             <span class="n">serialized_players</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">]</span></tt>
+            </div>
+            <div id="l196"
+               class="code sev- "><tt><i>196</i>             <span class="n">players_table</span><span class="o">.</span><span class="n">truncate</span><span class="p">()</span></tt>
+            </div>
+            <div id="l197"
+               class="code sev- "><tt><i>197</i>             <span class="k">if</span> <span class="n">serialized_players</span><span class="p">:</span></tt>
+            </div>
+            <div id="l198"
+               class="code sev- "><tt><i>198</i>                 <span class="n">players_table</span><span class="o">.</span><span class="n">insert_multiple</span><span class="p">(</span><span class="n">serialized_players</span><span class="p">)</span></tt>
+            </div>
+            <div id="l199"
+               class="code sev- "><tt><i>199</i>             <span class="c1"># sérialiser le tournoi (un seul enregistrement pour l&#39;instant)</span></tt>
+            </div>
+            <div id="l200"
+               class="code sev- "><tt><i>200</i>             <span class="n">tournaments_table</span><span class="o">.</span><span class="n">truncate</span><span class="p">()</span></tt>
+            </div>
+            <div id="l201"
+               class="code sev- "><tt><i>201</i>             <span class="c1"># sérialiser le tournoi (qui contient indices vers self.players)</span></tt>
+            </div>
+            <div id="l202"
+               class="code sev- "><tt><i>202</i>             <span class="n">tournaments_table</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span></tt>
+            </div>
+            <div id="l203"
+               class="code sev- "><tt><i>203</i>             <span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></tt>
+            </div>
+            <div id="l204"
+               class="code sev- "><tt><i>204</i>         <span class="k">else</span><span class="p">:</span></tt>
+            </div>
+            <div id="l205"
+               class="code sev- "><tt><i>205</i>             <span class="c1"># Fallback simple JSON dump si TinyDB non installé</span></tt>
+            </div>
+            <div id="l206"
+               class="code sev- "><tt><i>206</i>             <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">DATA_PATH</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span></tt>
+            </div>
+            <div id="l207"
+               class="code sev- "><tt><i>207</i>                 <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></tt>
+            </div>
+            <div id="l208"
+               class="code sev- "><tt><i>208</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_sauvegarde</span><span class="p">()</span></tt>
+            </div>
+            <div id="l209"
+               class="code sev- "><tt><i>209</i> &nbsp;</tt>
+            </div>
+            <div id="l210"
+               class="code sev- "><tt><i>210</i>     <span class="k">def</span><span class="w"> </span><span class="nf">charger</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l211"
+               class="code sev- "><tt><i>211</i>         <span class="c1"># Charger selon la disponibilité de TinyDB</span></tt>
+            </div>
+            <div id="l212"
+               class="code sev- "><tt><i>212</i>         <span class="n">dbfile</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;db.json&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l213"
+               class="code sev- "><tt><i>213</i>         <span class="k">if</span> <span class="n">HAS_TINYDB</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dbfile</span><span class="p">):</span></tt>
+            </div>
+            <div id="l214"
+               class="code sev- "><tt><i>214</i>             <span class="n">db</span> <span class="o">=</span> <span class="n">TinyDB</span><span class="p">(</span><span class="n">dbfile</span><span class="p">)</span></tt>
+            </div>
+            <div id="l215"
+               class="code sev- "><tt><i>215</i>             <span class="n">players_table</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">&quot;players&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l216"
+               class="code sev- "><tt><i>216</i>             <span class="n">tournaments_table</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">&quot;tournaments&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l217"
+               class="code sev- "><tt><i>217</i>             <span class="n">serialized_players</span> <span class="o">=</span> <span class="n">players_table</span><span class="o">.</span><span class="n">all</span><span class="p">()</span></tt>
+            </div>
+            <div id="l218"
+               class="code sev- "><tt><i>218</i>             <span class="c1"># reconstruire d&#39;abord la liste des joueurs et un mapping id -&gt; instance</span></tt>
+            </div>
+            <div id="l219"
+               class="code sev- "><tt><i>219</i>             <span class="n">joueurs</span> <span class="o">=</span> <span class="p">[</span><span class="n">Joueur</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">serialized_players</span><span class="p">]</span></tt>
+            </div>
+            <div id="l220"
+               class="code sev- "><tt><i>220</i>             <span class="n">players_by_id</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">joueurs</span><span class="p">}</span></tt>
+            </div>
+            <div id="l221"
+               class="code sev- "><tt><i>221</i>             <span class="n">tour_data</span> <span class="o">=</span> <span class="kc">None</span></tt>
+            </div>
+            <div id="l222"
+               class="code sev- "><tt><i>222</i>             <span class="n">tours</span> <span class="o">=</span> <span class="n">tournaments_table</span><span class="o">.</span><span class="n">all</span><span class="p">()</span></tt>
+            </div>
+            <div id="l223"
+               class="code sev- "><tt><i>223</i>             <span class="k">if</span> <span class="n">tours</span><span class="p">:</span></tt>
+            </div>
+            <div id="l224"
+               class="code sev- "><tt><i>224</i>                 <span class="n">tour_data</span> <span class="o">=</span> <span class="n">tours</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></tt>
+            </div>
+            <div id="l225"
+               class="code sev- "><tt><i>225</i>             <span class="k">if</span> <span class="n">tour_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span></tt>
+            </div>
+            <div id="l226"
+               class="code sev- "><tt><i>226</i>                 <span class="c1"># pas de données de tournoi, on crée un tournoi simple contenant les joueurs</span></tt>
+            </div>
+            <div id="l227"
+               class="code sev- "><tt><i>227</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span> <span class="o">=</span> <span class="n">Tournoi</span><span class="p">(</span><span class="s2">&quot;Tournoi local&quot;</span><span class="p">,</span> <span class="n">joueurs</span><span class="p">)</span></tt>
+            </div>
+            <div id="l228"
+               class="code sev- "><tt><i>228</i>             <span class="k">else</span><span class="p">:</span></tt>
+            </div>
+            <div id="l229"
+               class="code sev- "><tt><i>229</i>                 <span class="c1"># passer une factory qui renvoie les instances déjà créées</span></tt>
+            </div>
+            <div id="l230"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E731
+                     </span>
+                     Do not assign a lambda expression, use a def</li>
+               
+               </ul><tt><i>230</i>                 <span class="n">factory</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">serialized</span><span class="p">:</span> <span class="n">players_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">serialized</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">))</span></tt>
+            </div>
+            <div id="l231"
+               class="code sev- "><tt><i>231</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span> <span class="o">=</span> <span class="n">Tournoi</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">tour_data</span><span class="p">,</span> <span class="n">factory</span><span class="p">)</span></tt>
+            </div>
+            <div id="l232"
+               class="code sev- "><tt><i>232</i>                 <span class="c1"># s&#39;assurer que la liste de joueurs du tournoi correspond à l&#39;ordre fourni par players_table</span></tt>
+            </div>
+            <div id="l233"
+               class="code sev- "><tt><i>233</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span> <span class="o">=</span> <span class="n">joueurs</span></tt>
+            </div>
+            <div id="l234"
+               class="code sev- "><tt><i>234</i>             <span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></tt>
+            </div>
+            <div id="l235"
+               class="code sev- "><tt><i>235</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Sauvegarde TinyDB chargée.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l236"
+               class="code sev- "><tt><i>236</i>         <span class="k">else</span><span class="p">:</span></tt>
+            </div>
+            <div id="l237"
+               class="code sev- "><tt><i>237</i>             <span class="c1"># fallback JSON file</span></tt>
+            </div>
+            <div id="l238"
+               class="code sev- "><tt><i>238</i>             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">DATA_PATH</span><span class="p">):</span></tt>
+            </div>
+            <div id="l239"
+               class="code sev- "><tt><i>239</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Aucune sauvegarde trouvée (ni TinyDB ni JSON).&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l240"
+               class="code sev- "><tt><i>240</i>                 <span class="k">return</span></tt>
+            </div>
+            <div id="l241"
+               class="code sev- "><tt><i>241</i>             <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">DATA_PATH</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span></tt>
+            </div>
+            <div id="l242"
+               class="code sev- "><tt><i>242</i>                 <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></tt>
+            </div>
+            <div id="l243"
+               class="code sev- "><tt><i>243</i>             <span class="n">joueurs</span> <span class="o">=</span> <span class="p">[</span><span class="n">Joueur</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;joueurs&quot;</span><span class="p">,</span> <span class="p">[])]</span></tt>
+            </div>
+            <div id="l244"
+               class="code sev- "><tt><i>244</i>             <span class="c1"># reconstruire la base globale et mettre à jour indices dans le tournoi</span></tt>
+            </div>
+            <div id="l245"
+               class="code sev- "><tt><i>245</i>             <span class="bp">self</span><span class="o">.</span><span class="n">players</span> <span class="o">=</span> <span class="n">joueurs</span></tt>
+            </div>
+            <div id="l246"
+               class="code sev- "><tt><i>246</i>             <span class="n">players_by_id</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">joueurs</span><span class="p">}</span></tt>
+            </div>
+            <div id="l247"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E731
+                     </span>
+                     Do not assign a lambda expression, use a def</li>
+               
+               </ul><tt><i>247</i>             <span class="n">factory</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">serialized</span><span class="p">:</span> <span class="n">players_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">serialized</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">))</span></tt>
+            </div>
+            <div id="l248"
+               class="code sev- "><tt><i>248</i>             <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span> <span class="o">=</span> <span class="n">Tournoi</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">factory</span><span class="p">)</span></tt>
+            </div>
+            <div id="l249"
+               class="code sev- "><tt><i>249</i>             <span class="c1"># la méthode from_dict pour Tournoi attend que &#39;joueurs&#39; soit des indices ;</span></tt>
+            </div>
+            <div id="l250"
+               class="code sev- "><tt><i>250</i>             <span class="c1"># actuellement on stocke des instances dans tournament.joueurs, on convertit en indices</span></tt>
+            </div>
+            <div id="l251"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E501
+                     </span>
+                     Line too long (125 > 119 characters)</li>
+               
+               </ul><tt><i>251</i>             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">dict</span><span class="p">):</span></tt>
+            </div>
+            <div id="l252"
+               class="code sev- "><tt><i>252</i>                 <span class="c1"># convert serialized joueurs to indices</span></tt>
+            </div>
+            <div id="l253"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E501
+                     </span>
+                     Line too long (148 > 119 characters)</li>
+               
+               </ul><tt><i>253</i>                 <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">joueurs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">next</span><span class="p">((</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">j</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;joueurs&#39;</span><span class="p">,</span> <span class="p">[])]</span></tt>
+            </div>
+            <div id="l254"
+               class="code sev- "><tt><i>254</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Sauvegarde JSON chargée.&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l255"
+               class="code sev- "><tt><i>255</i> &nbsp;</tt>
+            </div>
+            <div id="l256"
+               class="code sev- "><tt><i>256</i>     <span class="k">def</span><span class="w"> </span><span class="nf">rapports</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l257"
+               class="code sev- "><tt><i>257</i>         <span class="n">choix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">menu_rapports</span><span class="p">()</span></tt>
+            </div>
+            <div id="l258"
+               class="code sev- "><tt><i>258</i>         <span class="k">if</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l259"
+               class="code sev- "><tt><i>259</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">liste_joueurs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">j</span><span class="p">:</span> <span class="n">j</span><span class="o">.</span><span class="n">nom_complet</span><span class="p">)</span></tt>
+            </div>
+            <div id="l260"
+               class="code sev- "><tt><i>260</i>         <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;2&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l261"
+               class="code sev- "><tt><i>261</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">liste_joueurs</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">j</span><span class="p">:</span> <span class="o">-</span><span class="n">j</span><span class="o">.</span><span class="n">classement</span><span class="p">))</span></tt>
+            </div>
+            <div id="l262"
+               class="code sev- "><tt><i>262</i>         <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;3&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l263"
+               class="code sev- "><tt><i>263</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_tournois</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="p">])</span></tt>
+            </div>
+            <div id="l264"
+               class="code sev- "><tt><i>264</i>         <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l265"
+               class="code sev- "><tt><i>265</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_rondes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">)</span></tt>
+            </div>
+            <div id="l266"
+               class="code sev- "><tt><i>266</i>         <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;5&quot;</span><span class="p">:</span></tt>
+            </div>
+            <div id="l267"
+               class="code sev- "><tt><i>267</i>             <span class="n">matchs</span> <span class="o">=</span> <span class="p">[]</span></tt>
+            </div>
+            <div id="l268"
+               class="code sev- "><tt><i>268</i>             <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tournoi</span><span class="o">.</span><span class="n">rondes</span><span class="p">:</span></tt>
+            </div>
+            <div id="l269"
+               class="code sev- "><tt><i>269</i>                 <span class="n">matchs</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">matchs</span><span class="p">)</span></tt>
+            </div>
+            <div id="l270"
+               class="code sev- "><tt><i>270</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_matchs</span><span class="p">(</span><span class="n">matchs</span><span class="p">)</span></tt>
+            </div>
+            <div id="l271"
+               class="code sev- "><tt><i>271</i>         <span class="k">else</span><span class="p">:</span></tt>
+            </div>
+            <div id="l272"
+               class="code sev- "><tt><i>272</i>             <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Rapport inconnu&quot;</span><span class="p">)</span></tt>
+            </div>
+            <div id="l273"
+               class="code sev- "><tt><i>273</i> &nbsp;</tt>
+            </div>
+            <div id="l274"
+               class="code sev- "><tt><i>274</i>     <span class="k">def</span><span class="w"> </span><span class="nf">generer_rapport_flake8</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span></tt>
+            </div>
+            <div id="l275"
+               class="code sev-2  le">
+               <ul class="violations">
+               
+                  <li>
+                     <span class="count sev-2">
+                        E501
+                     </span>
+                     Line too long (146 > 119 characters)</li>
+               
+               </ul><tt><i>275</i>         <span class="bp">self</span><span class="o">.</span><span class="n">vue</span><span class="o">.</span><span class="n">afficher_message</span><span class="p">(</span><span class="s2">&quot;Pour générer le rapport flake8-html, installez flake8 et flake8-html puis exécutez le script flake8_report.py&quot;</span><span class="p">)</span></tt>
+            </div>
+            
+         </div>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,5 @@
+flake8==6.1.0
+flake8-html==0.4.3
+tinydb==4.7.0
+
+# No other external dependencies required for now
